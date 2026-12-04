@@ -594,7 +594,7 @@ Sample output:
 }
 ```
 ##### Retrieving Geolocation Data in Multiple Languages
-Here is an example to get the geolocation data for IP address '2001:4230:4890::1' in French `fr` language:
+To return the geolocation data for `2001:4230:4890::1` in French, use `--lang fr`.
 ```bash
 ipgeolocation ipgeo --ip 2001:4230:4890::1 --lang fr
 ```
