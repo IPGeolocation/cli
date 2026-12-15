@@ -157,12 +157,20 @@ func TestConvertToCSVEscapesFormulas(t *testing.T) {
 		"-": "-",
 		// Signed data is left exactly as the API sent it. The DST duration
 		// field carries both signs, so the two must be treated alike.
-		"-1.00H":     "-1.00H",
-		"+1.00H":     "+1.00H",
-		"-122.08421": "-122.08421",
-		"+.5":        "+.5",
-		"-8":         "-8",
-		"+1":         "+1",
+		"-1.00H":       "-1.00H",
+		"+1.00H":       "+1.00H",
+		"-122.08421":   "-122.08421",
+		"+.5":          "+.5",
+		"-8":           "-8",
+		"+1":           "+1",
+		"+16468274366": "+16468274366",
+		"-1.5e-3":      "-1.5e-3",
+		// A sign followed by a digit is not enough: the whole value must be data.
+		`+1+SUM(2,3)`:          `'+1+SUM(2,3)`,
+		`-1+SUM(2,3)`:          `'-1+SUM(2,3)`,
+		`-1-cmd|' /c calc'!A0`: `'-1-cmd|' /c calc'!A0`,
+		`+1.5*2`:               `'+1.5*2`,
+		"+44 20 7946 0000":     "'+44 20 7946 0000",
 		// Ordinary text is untouched.
 		"Google LLC":    "Google LLC",
 		"":              "",
