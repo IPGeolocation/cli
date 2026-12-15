@@ -5,6 +5,7 @@ import (
 	"encoding/csv"
 	"encoding/json"
 	"fmt"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -158,16 +159,20 @@ func scalarToString(value interface{}) string {
 	}
 }
 
+// signedData matches the signed values the API sends as plain data: a signed
+// number such as a "-122.08421" longitude or a "+1" calling code, and a DST
+// duration such as "+1.00H" or "-1.00H".
+var signedData = regexp.MustCompile(`^[+-](?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+|H)?$`)
+
 // escapeFormula stops a spreadsheet from running a cell as a formula. Response
 // values such as organization names and whois text come from third parties, so
 // a leading =, @ or control character is quoted off.
 //
-// A leading + or - is only quoted when a non-digit follows it. Signed numbers
-// and signed data are ordinary values here, such as a "-122.08421" longitude,
-// a "+1" calling code, the "+1.00H" and "-1.00H" DST durations and the lone
-// "-" the astronomy endpoint uses for an absent sun or moon status; quoting
-// those would corrupt real columns. A sign followed by anything else is the
-// shape a formula takes, as in "+SUM(A1)" or "-cmd|' /c calc'!A0".
+// A leading + or - is left alone only when the whole value is data: a lone sign
+// (the astronomy endpoint's "-" for an absent sun or moon status), a signed
+// number or a DST duration. Quoting those would corrupt real columns. Any other
+// value that starts with a sign can run as a formula, as in "+SUM(A1)",
+// "+1+SUM(2,3)" or "-cmd|' /c calc'!A0", so it is quoted.
 func escapeFormula(value string) string {
 	if value == "" {
 		return value
@@ -176,9 +181,9 @@ func escapeFormula(value string) string {
 	case '=', '@', '\t', '\r':
 		return "'" + value
 	case '+', '-':
-		// A lone sign is a value in its own right: the astronomy endpoint
-		// reports sun_status and moon_status as "-". It cannot be a formula.
-		if len(value) == 1 || value[1] == '.' || (value[1] >= '0' && value[1] <= '9') {
+		// A lone sign cannot be a formula; a signed number or DST duration is
+		// checked as a whole, so "+1+SUM(2,3)" no longer passes on its first digit.
+		if len(value) == 1 || signedData.MatchString(value) {
 			return value
 		}
 		return "'" + value
