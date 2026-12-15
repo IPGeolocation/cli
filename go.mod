@@ -1,6 +1,6 @@
 module github.com/IPGeolocation/cli/v2
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/spf13/cobra v1.9.1
