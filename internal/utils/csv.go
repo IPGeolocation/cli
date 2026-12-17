@@ -67,7 +67,7 @@ func ConvertToCSV(body []byte) (string, error) {
 	for _, row := range rows {
 		line := make([]string, len(headers))
 		for i, header := range headers {
-			line[i] = escapeFormula(row[header])
+			line[i] = escapeCell(header, row[header])
 		}
 		if err := writer.Write(line); err != nil {
 			return "", err
@@ -163,6 +163,23 @@ func scalarToString(value interface{}) string {
 // number such as a "-122.08421" longitude or a "+1" calling code, and a DST
 // duration such as "+1.00H" or "-1.00H".
 var signedData = regexp.MustCompile(`^[+-](?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+|H)?$`)
+
+// escapeCell guards one CSV cell. A phone number is text, never a signed
+// number, so a phone_numbers cell that starts with + or - is always quoted,
+// whether it holds one number or several and however the number is written.
+// Every other cell goes through escapeFormula.
+func escapeCell(column, value string) string {
+	if isPhoneColumn(column) && value != "" && (value[0] == '+' || value[0] == '-') {
+		return "'" + value
+	}
+	return escapeFormula(value)
+}
+
+// isPhoneColumn reports whether a column holds phone numbers, as
+// abuse.phone_numbers does.
+func isPhoneColumn(column string) bool {
+	return column == "phone_numbers" || strings.HasSuffix(column, ".phone_numbers")
+}
 
 // escapeFormula stops a spreadsheet from running a cell as a formula. Response
 // values such as organization names and whois text come from third parties, so
