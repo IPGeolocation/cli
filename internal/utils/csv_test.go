@@ -114,6 +114,31 @@ func TestConvertToCSVKeepsNumbersExact(t *testing.T) {
 	}
 }
 
+// A phone number is text, so every phone_numbers cell that starts with a sign
+// gets the same quote: one number or several, with or without separators.
+// Before, "+61738583100" was left alone as a signed number while
+// "+1-650-253-0000" and a cell with two numbers were quoted.
+func TestConvertToCSVQuotesEveryPhoneNumber(t *testing.T) {
+	for body, want := range map[string]string{
+		`{"abuse":{"phone_numbers":["+61738583100"]}}`:                "abuse.phone_numbers\n'+61738583100\n",
+		`{"abuse":{"phone_numbers":["+1-650-253-0000"]}}`:             "abuse.phone_numbers\n'+1-650-253-0000\n",
+		`{"abuse":{"phone_numbers":["+16468274366","+16468274367"]}}`: "abuse.phone_numbers\n'+16468274366|+16468274367\n",
+		`{"phone_numbers":["+61738583100"]}`:                          "phone_numbers\n'+61738583100\n",
+		// A number written without a sign cannot run as a formula.
+		`{"abuse":{"phone_numbers":["646-827-4366"]}}`: "abuse.phone_numbers\n646-827-4366\n",
+		`{"abuse":{"phone_numbers":[]}}`:               "abuse.phone_numbers\n\n",
+	} {
+		if got := csvOf(t, body); got != want {
+			t.Fatalf("phone numbers in %s:\ngot  %q\nwant %q", body, got, want)
+		}
+	}
+
+	// Signed data in other columns keeps the existing rule.
+	if got := csvOf(t, `{"country_metadata":{"calling_code":"+1"},"location":{"longitude":"-122.08421"}}`); got != "country_metadata.calling_code,location.longitude\n+1,-122.08421\n" {
+		t.Fatalf("signed data outside phone columns changed: %q", got)
+	}
+}
+
 // Separators, quotes and newlines inside values must survive a round trip.
 func TestConvertToCSVQuotesSpecialCharacters(t *testing.T) {
 	body := `{"org":"Google, LLC","quote":"say \"hi\"","line":"a\nb","tab":"a\tb"}`
