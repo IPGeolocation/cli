@@ -116,7 +116,7 @@ Based on:
 ## Requirements
 
 - Go 1.26.12 or Go 1.27.5, or a newer patched stable version (only for building from source)
-- API Key from [IPGeolocation.io](https://ipgeolocation.io)
+- API key from [IPGeolocation.io](https://ipgeolocation.io)
 
 ## Installation
 ### Go Install
@@ -251,7 +251,7 @@ IPGeolocation.io offers a **free Developer plan** and **paid plans**. The availa
 
 | Sub Command              | Details                                                                                                                      | Free             | Paid |
 |--------------------------|------------------------------------------------------------------------------------------------------------------------------|:----:|:--------:|
-| `config`                 | Set up and check API Key.                                                                                                    |  ✔   |    ✔     |
+| `config`                 | Set up and check API key.                                                                                                    |  ✔   |    ✔     |
 | `my-ip`                  | Get the public IP address of the machine running the command. Does not require an API key.                                  |  ✔   |    ✔     |
 | `ipgeo`                  | Get geolocation data for a single IP address, along with network, currency, abuse, time zone, security, ASN, user-agent, etc.  |  ✔   |    ✔     |
 | `bulk-ip-geo`            | Get geolocation data for multiple IP addresses in a single API request, along with the same data as in `ipgeo`.                  |  ✖   |    ✔     |
@@ -280,7 +280,7 @@ To authenticate API requests, you need to get an API key from [IPGeolocation.io]
 4. After logging in, navigate to your **Dashboard** to find your API key: [https://app.ipgeolocation.io/dashboard](https://app.ipgeolocation.io/dashboard)
 
 ### ApiKeyAuth
-Once you've obtained the api key, configure your API client as follows:
+Once you've obtained the API key, configure your API client as follows:
 
 The client must configure the authentication and authorization parameters in accordance with the API server security policy.
 ```bash
