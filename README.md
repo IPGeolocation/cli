@@ -139,7 +139,7 @@ cd cli
 go build -o ipgeolocation ./cmd/ipgeolocation
 ./ipgeolocation --help
 ```
-Here, you will need to add `$GOBIN` or `$GOPATH/bin` to your `PATH` as well.
+This builds `ipgeolocation` in the current folder. To run it from any folder, move it to a folder on your `PATH`.
 
 To build release archives for all supported platforms, install `govulncheck` and run:
 
@@ -275,7 +275,7 @@ To authenticate API requests, you need to get an API key from [IPGeolocation.io]
 ### How to Get Your API Key
 
 1. **Sign up** here: [https://app.ipgeolocation.io/signup](https://app.ipgeolocation.io/signup)
-2. **(optional)** Verify your email if you signed up using email.
+2. If you signed up with an email address, verify it with the link we email you. Google and GitHub sign-ups skip this step.
 3. **Log in** to your account: [https://app.ipgeolocation.io/login](https://app.ipgeolocation.io/login)
 4. After logging in, navigate to your **Dashboard** to find your API key: [https://app.ipgeolocation.io/dashboard](https://app.ipgeolocation.io/dashboard)
 
@@ -1206,9 +1206,10 @@ ipgeolocation asn [flags]
 | Flag         | Type     | Default  | Description                                                                             |
 |--------------|----------|----------|-----------------------------------------------------------------------------------------|
 | `--ip`       | string   | `""`     | IPv4 or IPv6 address.                                                                   |
+| `--asn`      | string   | `""`     | AS number, with or without the AS prefix (e.g. `15169` or `AS15169`).                   |
 | `--include`  | string[] | `[]`     | Include extra fields in output (e.g., `peers,downstreams,upstreams,routes,whois_response`).     |
 | `--exclude`  | string[] | `[]`     | Exclude fields from output.                                                             |
-| `--fields`   | string[] | `[]`     | Return only specific fields (e.g. `ip,organization`).                                   |
+| `--fields`   | string[] | `[]`     | Return only specific fields (e.g. `ip,asn.organization`).                               |
 | `--output`   | string   | `pretty` | Output format: `pretty`, `raw`, `table`, `yaml`, `csv`.                                        |
 
 > [!NOTE]
@@ -1245,7 +1246,7 @@ Sample output:
 ```
 
 #### Combine All Objects Using Include
-Look up a specific IP, including additional fields:
+Look up a specific ASN, including additional fields:
 ```bash
 ipgeolocation asn --asn 12 --include routes,peers,upstreams,downstreams,whois_response
 ```
@@ -1336,7 +1337,7 @@ Sample output:
 
 Get only specific fields in table format:
 ```bash
-ipgeolocation asn --ip 8.8.8.8 --fields asn.organization,asn.country,asn.downstreams --output table
+ipgeolocation asn --ip 8.8.8.8 --include downstreams --fields asn.organization,asn.country,asn.downstreams --output table
 ```
 
 Output as YAML:
@@ -1359,7 +1360,7 @@ ipgeolocation abuse [flags]
 |--------------|----------|----------|-------------------------------------------------------|
 | `--ip`       | string   | `""`     | IPv4 or IPv6 address.                                 |
 | `--exclude`  | string[] | `[]`     | Exclude fields from output.                           |
-| `--fields`   | string[] | `[]`     | Return only specific fields (e.g. `ip,organization`). |
+| `--fields`   | string[] | `[]`     | Return only specific fields (e.g. `ip,abuse.organization`). |
 | `--output`   | string   | `pretty` | Output format: `pretty`, `raw`, `table`, `yaml`, `csv`.      |
 
 > [!NOTE]
