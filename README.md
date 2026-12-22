@@ -4,7 +4,7 @@
 
 The official `ipgeolocation` **Command Line Interface (CLI)** provides a fast, lightweight, and script-friendly way to access **[IPGeolocation.io](https://ipgeolocation.io)**'s set of APIs directly from your terminal. It lets developers, DevOps engineers, network operators, and security teams retrieve IP intelligence without writing code or handling raw HTTP requests.
 
-Using a single executable, you can query **IP location, security intelligence, ASN details, time zone, astronomy, abuse contact information, and user agent parsing** for your own IP or for any IPv4, IPv6 address, or domain name. The CLI outputs structured, machine-readable data that integrates seamlessly into shell scripts, cron jobs, CI/CD pipelines, monitoring systems, and log-processing workflows.
+Using a single executable, you can query **IP location, security intelligence, ASN details, time zone, astronomy, abuse contact information, and user agent parsing** for your own IP or for any IPv4, IPv6 address, or domain name. The CLI outputs structured, machine-readable data for shell scripts, cron jobs, CI/CD pipelines, monitoring systems, and log processing.
 
 - [IP Geolocation API](https://ipgeolocation.io/ip-location-api.html): Get all-in-one unified solution for **location** (city, locality, state, country, accuracy-radius, confidence etc.), **currency**, **ASN** (AS number, organization, ASN type, domain, date of allocation, RIR), **company** (company/ISP name, company type, company domain), **time zone**, **user agent** string parsing, **security** (threat_score, is_tor, is_bot, proxy_provider_names, cloud_provider_name, relay_provider_name, vpn_provider_names, is_proxy, is_relay, is_vpn), and **abuse contact** (route/CIDR network, country, address, email, phone numbers) information.
 - [IP Security API](https://ipgeolocation.io/ip-security-api.html): Get security intelligence (threat score, VPN, proxy, Tor, relay, bot, and cloud-provider detection) for an IP address.
@@ -569,8 +569,10 @@ Sample output:
     "zipcode": "17"
   },
   "network": {
+    "cdn_provider_name": "Cloudflare",
     "connection_type": "",
     "is_anycast": false,
+    "is_cdn": true,
     "route": "142.250.4.0/24"
   },
   "time_zone": {
@@ -652,8 +654,10 @@ Sample output:
     "zipcode": "72201"
   },
   "network": {
+    "cdn_provider_name": "Cloudflare",
     "connection_type": "",
     "is_anycast": false,
+    "is_cdn": true,
     "route": ""
   },
   "time_zone": {
@@ -733,8 +737,10 @@ Sample output:
     "zipcode": "135-0022"
   },
   "network": {
+    "cdn_provider_name": "Cloudflare",
     "connection_type": "",
     "is_anycast": false,
+    "is_cdn": true,
     "route": "219.100.37.0/24"
   },
   "time_zone": {
@@ -865,16 +871,26 @@ Sample output:
     "zipcode": "94043-1351"
   },
   "network": {
+    "cdn_provider_name": "Cloudflare",
     "connection_type": "",
     "is_anycast": true,
+    "is_cdn": true,
     "route": "8.8.8.0/24"
   },
   "security": {
-    "cloud_provider_name": "",
+    "bot_confidence_score": 70,
+    "bot_last_seen": "2026-03-03",
+    "bot_operator_name": "OpenAI",
+    "bot_type": "ai_crawler",
+    "cloud_provider_name": "Google LLC",
+    "corporate_gateway_provider_name": "Zscaler",
+    "corporate_gateway_type": "secure_web_gateway",
     "is_anonymous": false,
-    "is_bot": false,
-    "is_cloud_provider": false,
+    "is_bot": true,
+    "is_cloud_provider": true,
+    "is_corporate_gateway": true,
     "is_known_attacker": false,
+    "is_known_good_bot": true,
     "is_proxy": false,
     "is_relay": false,
     "is_residential_proxy": false,
@@ -882,10 +898,13 @@ Sample output:
     "is_tor": false,
     "is_vpn": false,
     "proxy_confidence_score": 0,
+    "proxy_days_seen_30d": 0,
+    "proxy_days_seen_7d": 0,
     "proxy_last_seen": "",
+    "proxy_provider_count_30d": 0,
     "proxy_provider_names": [],
     "relay_provider_name": "",
-    "threat_score": 0,
+    "threat_score": 5,
     "vpn_confidence_score": 0,
     "vpn_last_seen": "",
     "vpn_provider_names": []
@@ -1054,7 +1073,7 @@ Save CSV straight to a file with `--output-file` on the bulk commands:
 ```bash
 ipgeolocation bulk-ip-geo --file=ips.txt --output csv --output-file results
 ```
-This writes `results.csv`. Passing `--output-file results.csv` writes the same file — the extension is added only when it is missing. Without `--output csv` the same flag writes `results.json`.
+This writes `results.csv`. Passing `--output-file results.csv` writes the same file; the extension is added only when it is missing. Without `--output csv` the same flag writes `results.json`.
 
 For the other commands, redirect the output:
 ```bash
@@ -1117,7 +1136,10 @@ Sample output:
     "is_tor": false,
     "is_vpn": true,
     "proxy_confidence_score": 0,
+    "proxy_days_seen_30d": 0,
+    "proxy_days_seen_7d": 0,
     "proxy_last_seen": "",
+    "proxy_provider_count_30d": 0,
     "proxy_provider_names": [],
     "relay_provider_name": "",
     "threat_score": 80,
