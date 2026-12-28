@@ -806,16 +806,16 @@ Sample output:
 ```json
 {
   "abuse": {
-    "address": "1600 Amphitheatre Parkway\nMountain View\nCA\n94043\nUnited States",
-    "country": "",
+    "address": "1600 Amphitheatre Parkway, Mountain View, CA, 94043, United States",
+    "country": "US",
     "emails": [
       "network-abuse@google.com"
     ],
     "kind": "group",
     "name": "Abuse",
-    "organization": "Abuse",
+    "organization": "Google Inc.",
     "phone_numbers": [
-      "+1-650-253-0000"
+      "+16502530000"
     ],
     "route": "8.8.8.0/24"
   },
@@ -1423,20 +1423,15 @@ ipgeolocation abuse --ip 8.8.8.8 --output=yaml
 Sample output:
 ```yaml
 abuse:
-    address: |-
-        1600 Amphitheatre Parkway
-        Mountain View
-        CA
-        94043
-        United States
-    country: ""
+    address: 1600 Amphitheatre Parkway, Mountain View, CA, 94043, United States
+    country: US
     emails:
         - network-abuse@google.com
     kind: group
     name: Abuse
-    organization: Abuse
+    organization: Google Inc.
     phone_numbers:
-        - +1-650-253-0000
+        - "+16502530000"
     route: 8.8.8.0/24
 ip: 8.8.8.8
 ```
